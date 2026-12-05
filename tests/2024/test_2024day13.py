@@ -1,4 +1,4 @@
-from year2024.day13.functions import part_1, part_2
+from aoc.year2024.day13.functions import part_1, part_2
 
 EXAMPLE_1 = [
     "Button A: X+94, Y+34",

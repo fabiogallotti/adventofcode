@@ -1,4 +1,4 @@
-from year2024.day19.functions import part_1, part_2
+from aoc.year2024.day19.functions import part_1, part_2
 
 EXAMPLE_1 = [
     "r, wr, b, g, bwu, rb, gb, br",

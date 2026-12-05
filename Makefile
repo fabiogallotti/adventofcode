@@ -8,18 +8,14 @@ help: ## show this help
 
 .PHONY: install
 install: ## install dependencies
-	uv sync --all-extras --dev
-	prek install
+	@uv sync --all-extras --dev
+	@prek install
 
 .PHONY: lint
 lint: ## lint code
-	uv run ruff check --fix src tests
-	uv run ruff format src tests
+	@uv run ruff check --fix src tests
+	@uv run ruff format src tests
 
 .PHONY: test
 test: ## run all tests
-	uv run pytest -vv -s
-
-.PHONY: run-docker
-run-docker:
-	sh docker/run.sh
+	@uv run pytest -vv -s
