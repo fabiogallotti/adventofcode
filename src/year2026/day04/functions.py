@@ -2,7 +2,7 @@ def part_1(data):
     return sum(min_instructions(elem) for elem in data)
 
 
-def min_instructions(string, fill="r"):
+def min_instructions(string):
     n = len(string)
     for num in range(1, n + 1):
         block = [None] * num
