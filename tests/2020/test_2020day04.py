@@ -1,4 +1,4 @@
-from year2020.day04.functions import (
+from aoc.year2020.day04.functions import (
     preprocessing,
     valid_byr,
     valid_ecl,

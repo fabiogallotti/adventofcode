@@ -1,4 +1,4 @@
-from year2024.day14.functions import part_1
+from aoc.year2024.day14.functions import part_1
 
 EXAMPLE_1 = [
     "p=0,4 v=3,-3",

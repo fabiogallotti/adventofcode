@@ -1,4 +1,4 @@
-from functions.functions import manhattan
+from aoc.functions.functions import manhattan
 
 
 def test_manhattan():

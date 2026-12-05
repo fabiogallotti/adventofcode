@@ -1,4 +1,4 @@
-from year2025.day06.functions import part_1, part_2
+from aoc.year2025.day06.functions import part_1, part_2
 
 EXAMPLE_1 = [
     "123 328  51 64 ",

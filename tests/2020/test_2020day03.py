@@ -1,4 +1,4 @@
-from year2020.day03.functions import product_of_multiple_slopes, trees_for_given_slope
+from aoc.year2020.day03.functions import product_of_multiple_slopes, trees_for_given_slope
 
 
 def test_trees_for_given_slope():

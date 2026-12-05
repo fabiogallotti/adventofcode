@@ -1,4 +1,4 @@
-from year2021.day02.functions import part_1, part_2
+from aoc.year2021.day02.functions import part_1, part_2
 
 DATA = [
     ["forward", "5"],

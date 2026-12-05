@@ -1,4 +1,4 @@
-from year2023.day13.functions import part_1, part_2
+from aoc.year2023.day13.functions import part_1, part_2
 
 EXAMPLE = [
     "#.##..##.",

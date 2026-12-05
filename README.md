@@ -1,4 +1,4 @@
-# Advent Of Code Solutions in Python #
+# Advent Of Code Solutions in Python
 
 [![Actions Status](https://github.com/fabiogallotti/adventofcode/actions/workflows/lint-test.yml/badge.svg)](https://github.com/fabiogallotti/adventofcode/actions/workflows/lint-test.yml)
 
@@ -142,17 +142,16 @@
 [042026]: https://github.com/fabiogallotti/adventofcode/tree/master/src/year2026/day04
 [052026]: https://github.com/fabiogallotti/adventofcode/tree/master/src/year2026/day05
 
+## Run a puzzle
 
-## To run an exercise ##
+From the repository root:
 
-Start the docker environment:
-
-`make run-docker`
-
-To run the script for the year XXXX / day YY exercise:
-
-`python -m <yearXXXX>.<dayYY>.exercises`
+```bash
+uv run aoc 2026 5
+```
 
 To run the tests:
 
-`make test`
+```bash
+make test
+```

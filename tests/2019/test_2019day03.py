@@ -1,4 +1,4 @@
-from year2019.day03.functions import preprocessing, solve_problem
+from aoc.year2019.day03.functions import preprocessing, solve_problem
 
 
 def test_preprocessing():

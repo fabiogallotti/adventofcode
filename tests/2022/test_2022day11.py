@@ -1,4 +1,4 @@
-from year2022.day11.functions import part_1, part_2
+from aoc.year2022.day11.functions import part_1, part_2
 
 INPUT = [
     "Monkey 0:",

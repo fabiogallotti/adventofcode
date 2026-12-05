@@ -1,4 +1,4 @@
-from functions.read_input import read_input
+from aoc.functions.read_input import read_input
 
 PATH = "tests/functions/resources"
 

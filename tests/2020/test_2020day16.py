@@ -1,4 +1,4 @@
-from year2020.day16.functions import part_1
+from aoc.year2020.day16.functions import part_1
 
 EXAMPLE_1 = [
     "class: 1-3 or 5-7",
