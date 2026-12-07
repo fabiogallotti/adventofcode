@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-aoc = "aoc.cli:main"
+aoc = "aoc.cli:app"
 
 [dependency-groups]
 dev = ["prek>=0.5.11", "pytest>=9.2.0", "ruff>=0.17.6"]

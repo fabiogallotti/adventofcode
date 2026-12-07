@@ -147,11 +147,17 @@
 From the repository root:
 
 ```bash
-uv run aoc 2026 5
+uv run aoc run 2026 5
 ```
 
 To run the tests:
 
 ```bash
 make test
+```
+
+## Start a new day
+
+```bash
+uv run aoc new 2026 6
 ```

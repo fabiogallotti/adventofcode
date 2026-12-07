@@ -4,7 +4,13 @@ from typing import Annotated
 
 import typer
 
+from aoc.new import create
 
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+app.command("new")(create)
+
+
+@app.command("run")
 def run(
     year: Annotated[int, typer.Argument(help="Puzzle year, e.g. 2026.")],
     day: Annotated[int, typer.Argument(min=1, max=25, help="Puzzle day.")],
@@ -24,7 +30,3 @@ def run(
         raise typer.Exit(code=1)
 
     runpy.run_module(module, run_name="__main__", alter_sys=True)
-
-
-def main() -> None:
-    typer.run(run)
