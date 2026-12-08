@@ -4,3 +4,11 @@ repos:
     hooks:
       - id: ruff-check
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: aoc-readme
+        name: README progress table is up to date
+        entry: uv run aoc readme
+        language: system
+        pass_filenames: false
+        files: ^src/aoc/year\d+/day\d+/|^README\.md$
