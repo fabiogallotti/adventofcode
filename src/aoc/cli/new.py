@@ -16,20 +16,6 @@ def part_2(data):
     return 0
 """
 
-EXERCISES = """\
-from aoc.functions.read_input import read_input
-from aoc.inputs.path import PATH
-
-from .functions import part_1, part_2
-
-data = read_input(f"{PATH}/__YEAR__/day__DAY__.txt")
-
-print(f"First part: {part_1(data)}")
-
-print(f"Second part: {part_2(data)}")
-
-"""
-
 TEST = """\
 from aoc.year__YEAR__.day__DAY__.functions import part_1, part_2
 
@@ -67,7 +53,6 @@ def new(
 
     day_dir.mkdir(parents=True)
     (day_dir / "functions.py").write_text(FUNCTIONS)
-    (day_dir / "exercises.py").write_text(fill(EXERCISES, year, day_name))
 
     test_dir.mkdir(parents=True, exist_ok=True)
     test_file.write_text(fill(TEST, year, day_name))
