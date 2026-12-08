@@ -3,7 +3,7 @@ from typing import Annotated
 
 import typer
 
-PACKAGE_ROOT = Path(__file__).parent
+PACKAGE_ROOT = Path(__file__).parent.parent
 INPUTS_ROOT = PACKAGE_ROOT / "inputs"
 TESTS_ROOT = PACKAGE_ROOT.parent.parent / "tests"
 
@@ -49,7 +49,7 @@ def fill(template: str, year: int, day_name: str) -> str:
     return template.replace("__YEAR__", str(year)).replace("__DAY__", day_name)
 
 
-def create(
+def new(
     year: Annotated[int, typer.Argument(help="Puzzle year, e.g. 2026.")],
     day: Annotated[int, typer.Argument(min=1, max=25, help="Puzzle day.")],
 ) -> None:
