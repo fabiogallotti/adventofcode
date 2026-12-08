@@ -41,11 +41,14 @@ def new(
 ) -> None:
     """Create the default files for a new Advent of Code day."""
     day_name = f"{day:02d}"
-    year_dir = PACKAGE_ROOT / f"year{year}"
+    year_name = f"year{year}"
+
+    year_dir = PACKAGE_ROOT / year_name
     day_dir = year_dir / f"day{day_name}"
-    input_file = INPUTS_ROOT / str(year) / f"day{day_name}.txt"
-    test_dir = TESTS_ROOT / f"{year}"
-    test_file = test_dir / f"test_{year}day{day_name}.py"
+
+    input_file = INPUTS_ROOT / year_name / f"day{day_name}.txt"
+    test_dir = TESTS_ROOT / year_name
+    test_file = test_dir / f"test_day{day_name}.py"
 
     if day_dir.exists():
         typer.echo(f"{day_dir} already exists.", err=True)
