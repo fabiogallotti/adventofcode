@@ -19,3 +19,7 @@ lint: ## lint code
 .PHONY: test
 test: ## run all tests
 	@uv run pytest -vv -s
+
+.PHONY: readme
+readme: ## regenerate README.md
+	@uv run aoc readme
