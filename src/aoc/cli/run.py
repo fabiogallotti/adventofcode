@@ -25,7 +25,7 @@ def run(
         raise Exit(code=1)
 
     module = import_module(module_name)
-    data = read_input(f"{PATH}/{year}/day{day:02d}.txt")
+    data = read_input(f"{PATH}/year{year}/day{day:02d}.txt")
 
     echo(f"First part: {module.part_1(data)}")
     echo(f"Second part: {module.part_2(data)}")
