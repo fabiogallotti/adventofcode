@@ -1,6 +1,15 @@
-from aoc.year2015.day10.functions import apply_look_and_say_n_times
+from aoc.year2015.day10.functions import part_1
+
+EXAMPLE_1 = ["1"]
+EXAMPLE_2 = ["11"]
+EXAMPLE_3 = ["21"]
+EXAMPLE_4 = ["1211"]
+EXAMPLE_5 = ["111221"]
 
 
-def test_apply_look_and_say_n_times():
-    assert apply_look_and_say_n_times("211", 1) == 4
-    assert apply_look_and_say_n_times("1", 5) == 6
+def test_part_1():
+    assert part_1(EXAMPLE_1, 1) == 2
+    assert part_1(EXAMPLE_2, 1) == 2
+    assert part_1(EXAMPLE_3, 1) == 4
+    assert part_1(EXAMPLE_4, 1) == 6
+    assert part_1(EXAMPLE_5, 1) == 6

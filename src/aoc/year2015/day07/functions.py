@@ -1,74 +1,47 @@
-import operator
-
-
 def preprocessing(data):
-    wires = {elem[len(elem) - 1]: elem[: len(elem) - 2] for elem in data}
-
-    for key, value in wires.items():
-        if len(value) == 1 and value[0].isnumeric():
-            wires[key] = int(value[0])
-    return wires
-
-
-def bitwise_not(elem):
-    return -(~int(elem) ^ 65535) - 1
+    circuit = {}
+    for line in data:
+        expression, wire = line.split(" -> ")
+        circuit[wire] = expression.split()
+    return circuit
 
 
-def assign_values(wires, wire, instruction, operation):
-    if check_int(wires[instruction]):
-        wires[wire] = operation(wires[instruction])
+def part_1(data):
+    circuit = preprocessing(data)
+    return get_value(circuit, {}, "a")
 
 
-def check_int(elem):
-    return isinstance(elem, int)
+def get_value(circuit, known, name):
+    if name.isdigit():
+        return int(name)
+
+    if name in known:
+        return known[name]
+
+    tokens = circuit[name]
+
+    if len(tokens) == 1:
+        result = get_value(circuit, known, tokens[0])
+    elif tokens[0] == "NOT":
+        result = ~get_value(circuit, known, tokens[1]) & 65535
+    else:
+        left = get_value(circuit, known, tokens[0])
+        right = get_value(circuit, known, tokens[2])
+        if tokens[1] == "AND":
+            result = left & right
+        elif tokens[1] == "OR":
+            result = left | right
+        elif tokens[1] == "LSHIFT":
+            result = (left << right) & 65535
+        else:
+            result = left >> right
+
+    known[name] = result
+    return result
 
 
-def check_operations(wires, wire, instruction, operation):
-    operators = {
-        "AND": operator.and_,
-        "OR": operator.or_,
-        "LSHIFT": operator.lshift,
-        "RSHIFT": operator.rshift,
-    }
-
-    try:
-        if instruction[0].isnumeric() and check_int(wires[instruction[2]]):
-            wires[wire] = operators[operation](int(instruction[0]), int(wires[instruction[2]]))
-        elif check_int(wires[instruction[0]]) and instruction[2].isnumeric():
-            wires[wire] = operators[operation](int(wires[instruction[0]]), int(instruction[2]))
-        elif check_int(wires[instruction[0]]) and check_int(wires[instruction[2]]):
-            wires[wire] = operators[operation](
-                int(wires[instruction[0]]), int(wires[instruction[2]])
-            )
-    except KeyError:
-        pass
-
-
-def decisions(wires, wire, instruction):
-    if instruction[0] == "NOT":
-        assign_values(wires, wire, instruction[1], bitwise_not)
-
-    elif instruction[1] == "AND":
-        check_operations(wires, wire, instruction, "AND")
-
-    elif instruction[1] == "OR":
-        check_operations(wires, wire, instruction, "OR")
-
-    elif instruction[1] == "LSHIFT":
-        check_operations(wires, wire, instruction, "LSHIFT")
-
-    elif instruction[1] == "RSHIFT":
-        check_operations(wires, wire, instruction, "RSHIFT")
-
-
-def emulate_circuit(wires, stopping_condition):
-    while True:
-        for wire, instruction in wires.items():
-            if not check_int(instruction):
-                if len(instruction) > 1:
-                    decisions(wires, wire, instruction)
-                elif len(instruction) == 1:
-                    assign_values(wires, wire, instruction[0], int)
-
-        if check_int(wires[stopping_condition]):
-            break
+def part_2(data):
+    circuit = preprocessing(data)
+    a = get_value(circuit, {}, "a")
+    circuit["b"] = [str(a)]
+    return get_value(circuit, {}, "a")

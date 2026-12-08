@@ -1,24 +1,25 @@
-def sum_ints(data):
-    sum_ = 0
-    if isinstance(data, int):
-        sum_ += data
-    elif isinstance(data, list):
-        for elem in data:
-            sum_ += sum_ints(elem)
-    elif isinstance(data, dict):
-        for value in data.values():
-            sum_ += sum_ints(value)
-    return sum_
+import json
 
 
-def sum_ints_no_red(data):
-    sum_ = 0
-    if isinstance(data, int):
-        sum_ += data
-    elif isinstance(data, list):
-        for elem in data:
-            sum_ += sum_ints_no_red(elem)
-    elif isinstance(data, dict) and "red" not in data.values():
-        for value in data.values():
-            sum_ += sum_ints_no_red(value)
-    return sum_
+def preprocessing_data(data):
+    return json.loads(data[0])
+
+
+def part_1(data):
+    return total(preprocessing_data(data))
+
+
+def total(node, skip_red=False):
+    if isinstance(node, int):
+        return node
+    if isinstance(node, list):
+        return sum(total(item, skip_red) for item in node)
+    if isinstance(node, dict):
+        if skip_red and "red" in node.values():
+            return 0
+        return sum(total(item, skip_red) for item in node.values())
+    return 0
+
+
+def part_2(data):
+    return total(preprocessing_data(data), skip_red=True)

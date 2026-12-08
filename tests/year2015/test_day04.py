@@ -1,5 +1,9 @@
-from aoc.year2015.day04.functions import starting_zeros
+from aoc.year2015.day04.functions import part_1
+
+EXAMPLE_1 = ["abcdef"]
+EXAMPLE_2 = ["pqrstuv"]
 
 
-def test_starting_zeros():
-    assert starting_zeros("abcdef", 5) == 609043
+def test_part_1():
+    assert part_1(EXAMPLE_1) == 609043
+    assert part_1(EXAMPLE_2) == 1048970
