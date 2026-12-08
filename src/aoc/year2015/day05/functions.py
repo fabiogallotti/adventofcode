@@ -1,37 +1,40 @@
-def three_vowels(string):
-    count = sum(string.count(vowel) for vowel in "aeiou")
-    return count > 2
+import itertools
+
+VOWELS = "aeiou"
+FORBIDDEN = ("ab", "cd", "pq", "xy")
 
 
-def check_after_n_letters(string, n):
-    return any(string[i] == string[i + n] for i in range(len(string) - n))
+def part_1(data):
+    return sum(is_nice_v1(line) for line in data)
 
 
-def twice_in_a_row(string):
-    return check_after_n_letters(string, 1)
+def has_three_vowels(s):
+    return sum(char in VOWELS for char in s) >= 3
 
 
-def contains(string):
-    return "ab" in string or "cd" in string or "pq" in string or "xy" in string
+def has_double_letter(s):
+    return any(a == b for a, b in itertools.pairwise(s))
 
 
-def nice_string_first(string):
-    return three_vowels(string) and twice_in_a_row(string) and not contains(string)
+def has_forbidden(s):
+    return any(bad in s for bad in FORBIDDEN)
 
 
-def pair_two_letters(string):
-    if len(string) < 4:
-        return False
-    for i in range(len(string) - 1):
-        for j in range(i + 2, len(string) - 1):
-            if string[i] == string[j] and string[i + 1] == string[j + 1]:
-                return True
-    return False
+def has_pair_twice(s):
+    return any(s.find(s[i : i + 2], i + 2) != -1 for i in range(len(s) - 1))
 
 
-def repeats_with_one_between(string):
-    return check_after_n_letters(string, 2)
+def has_gap_repeat(s):
+    return any(a == b for a, b in zip(s, s[2:], strict=False))
 
 
-def nice_string_second(string):
-    return pair_two_letters(string) and repeats_with_one_between(string)
+def is_nice_v1(s):
+    return has_three_vowels(s) and has_double_letter(s) and not has_forbidden(s)
+
+
+def part_2(data):
+    return sum(is_nice_v2(line) for line in data)
+
+
+def is_nice_v2(s: str) -> bool:
+    return has_pair_twice(s) and has_gap_repeat(s)
