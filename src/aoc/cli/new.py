@@ -46,6 +46,7 @@ def new(
     year_dir = PACKAGE_ROOT / year_name
     day_dir = year_dir / f"day{day_name}"
 
+    day_file = day_dir / "functions.py"
     input_file = INPUTS_ROOT / year_name / f"day{day_name}.txt"
     test_dir = TESTS_ROOT / year_name
     test_file = test_dir / f"test_day{day_name}.py"
@@ -55,7 +56,7 @@ def new(
         raise typer.Exit(code=1)
 
     day_dir.mkdir(parents=True)
-    (day_dir / "functions.py").write_text(FUNCTIONS)
+    day_file.write_text(FUNCTIONS)
 
     test_dir.mkdir(parents=True, exist_ok=True)
     test_file.write_text(fill(TEST, year, day_name))
@@ -64,6 +65,6 @@ def new(
     input_file.touch(exist_ok=True)
 
     root = PACKAGE_ROOT.parent.parent
-    typer.echo(f"Created {day_dir.relative_to(root)}")
+    typer.echo(f"Created {day_file.relative_to(root)}")
     typer.echo(f"Created {test_file.relative_to(root)}")
     typer.echo(f"Paste your puzzle input into {input_file.relative_to(root)}")
