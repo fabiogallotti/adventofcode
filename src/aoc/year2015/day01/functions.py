@@ -1,20 +1,13 @@
-def count_floors(data):
-    up = data.count("(")
-    down = data.count(")")
-    return up - down
+from itertools import accumulate
 
 
-def up_down(elem, floor=0):
-    if elem == "(":
-        floor += 1
-    elif elem == ")":
-        floor -= 1
-    return floor
+def part_1(data):
+    return data[0].count("(") - data[0].count(")")
 
 
-def first_basement(data, floor=0, count=0):
-    for elem in data:
-        count += 1
-        floor = up_down(elem, floor)
+def part_2(data) -> int:
+    STEP = {"(": 1, ")": -1}
+    steps = (STEP.get(c, 0) for c in data[0])
+    for position, floor in enumerate(accumulate(steps), start=1):
         if floor == -1:
-            return count
+            return position

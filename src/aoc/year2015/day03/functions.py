@@ -1,37 +1,26 @@
-def move(elem, house):
-    if elem == ">":
-        house[0] += 1
-    elif elem == "<":
-        house[0] += -1
-    elif elem == "^":
-        house[1] += 1
-    elif elem == "v":
-        house[1] += -1
+DIRECTIONS = {
+    ">": (1, 0),
+    "<": (-1, 0),
+    "^": (0, 1),
+    "v": (0, -1),
+}
 
 
-def move_and_add(elem, house, locations):
-    move(elem, house)
-    locations.add(tuple(house))
+def part_1(data):
+    return len(set(visited_houses(data[0])))
 
 
-def santa_delivers(data):
-    locations = {(0, 0)}
-    house = [0, 0]
-
-    for elem in data:
-        move_and_add(elem, house, locations)
-
-    return len(locations)
+def part_2(data):
+    santa = visited_houses(data[0][::2])
+    robo = visited_houses(data[0][1::2])
+    return len(set(santa) | set(robo))
 
 
-def santa_and_robo_delivers(data):
-    locations = {(0, 0)}
-    house_santa = [0, 0]
-    house_robo = [0, 0]
-
-    for i, elem in enumerate(data):
-        if i % 2 == 0:
-            move_and_add(elem, house_santa, locations)
-        else:
-            move_and_add(elem, house_robo, locations)
-    return len(locations)
+def visited_houses(moves):
+    x = y = 0
+    yield (x, y)
+    for char in moves:
+        dx, dy = DIRECTIONS[char]
+        x += dx
+        y += dy
+        yield (x, y)
