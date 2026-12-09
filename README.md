@@ -13,7 +13,7 @@
 | 06 | [✓](src/aoc/year2015/day06) | [✓](src/aoc/year2019/day06) | [✓](src/aoc/year2020/day06) |  | [✓](src/aoc/year2022/day06) | [✓](src/aoc/year2023/day06) | [✓](src/aoc/year2024/day06) | [✓](src/aoc/year2025/day06) | [✓](src/aoc/year2026/day06) |
 | 07 | [✓](src/aoc/year2015/day07) |  | [✓](src/aoc/year2020/day07) |  | [✓](src/aoc/year2022/day07) | [✓](src/aoc/year2023/day07) | [✓](src/aoc/year2024/day07) |  | [✓](src/aoc/year2026/day07) |
 | 08 | [✓](src/aoc/year2015/day08) | [✓](src/aoc/year2019/day08) | [✓](src/aoc/year2020/day08) |  | [✓](src/aoc/year2022/day08) | [✓](src/aoc/year2023/day08) | [✓](src/aoc/year2024/day08) |  | [✓](src/aoc/year2026/day08) |
-| 09 | [✓](src/aoc/year2015/day09) |  | [✓](src/aoc/year2020/day09) |  | [✓](src/aoc/year2022/day09) | [✓](src/aoc/year2023/day09) | [✓](src/aoc/year2024/day09) |  |  |
+| 09 | [✓](src/aoc/year2015/day09) |  | [✓](src/aoc/year2020/day09) |  | [✓](src/aoc/year2022/day09) | [✓](src/aoc/year2023/day09) | [✓](src/aoc/year2024/day09) |  | [✓](src/aoc/year2026/day09) |
 | 10 | [✓](src/aoc/year2015/day10) |  | [✓](src/aoc/year2020/day10) |  | [✓](src/aoc/year2022/day10) | [✓](src/aoc/year2023/day10) | [✓](src/aoc/year2024/day10) |  |  |
 | 11 | [✓](src/aoc/year2015/day11) |  | [✓](src/aoc/year2020/day11) |  | [✓](src/aoc/year2022/day11) | [✓](src/aoc/year2023/day11) | [✓](src/aoc/year2024/day11) |  |  |
 | 12 | [✓](src/aoc/year2015/day12) |  | [✓](src/aoc/year2020/day12) |  | [✓](src/aoc/year2022/day12) | [✓](src/aoc/year2023/day12) | [✓](src/aoc/year2024/day12) |  |  |
