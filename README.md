@@ -22,7 +22,7 @@
 | 15 | [✓](src/aoc/year2015/day15) |  | [✓](src/aoc/year2020/day15) |  | [✓](src/aoc/year2022/day15) | [✓](src/aoc/year2023/day15) | [✓](src/aoc/year2024/day15) |  |  |
 | 16 | [✓](src/aoc/year2015/day16) |  | [✓](src/aoc/year2020/day16) |  | [✓](src/aoc/year2022/day16) | [✓](src/aoc/year2023/day16) | [✓](src/aoc/year2024/day16) |  |  |
 | 17 | [✓](src/aoc/year2015/day17) |  |  |  | [✓](src/aoc/year2022/day17) |  | [✓](src/aoc/year2024/day17) |  |  |
-| 18 |  |  |  |  |  |  | [✓](src/aoc/year2024/day18) |  |  |
+| 18 | [✓](src/aoc/year2015/day18) |  |  |  |  |  | [✓](src/aoc/year2024/day18) |  |  |
 | 19 |  |  |  |  |  |  | [✓](src/aoc/year2024/day19) |  |  |
 | 20 |  |  |  |  |  |  | [✓](src/aoc/year2024/day20) |  |  |
 | 21 |  |  |  |  |  |  | [✓](src/aoc/year2024/day21) |  |  |
